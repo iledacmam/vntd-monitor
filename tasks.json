@@ -1,28 +1,3 @@
 {
-  "tasks": [
-    {
-      "type": "oferta",
-      "profile": "Konto 02 (kfrmbe@gmail.com)",
-      "buyer": "timaantonsson",
-      "item": "Torebka Ferragamo Hug czarna",
-      "price": "786.47 zł zamiast 1,250.00 zł",
-      "created_at": "28.11 20:20"
-    },
-    {
-      "type": "wiadomosc",
-      "profile": "Konto 05 (malgorzatamajdan@outlook.com)",
-      "buyer": "parshinagana",
-      "item": "Lemaire bag",
-      "price": "",
-      "created_at": "27.11 17:35"
-    },
-    {
-      "type": "oferta",
-      "profile": "Konto 07 (ideallinn@outlook.com)",
-      "buyer": "aysez",
-      "item": "Torba Toteme T-lock duża",
-      "price": "1,058.87 zł zamiast 1,290.00 zł",
-      "created_at": "20.11 20:33"
-    }
-  ]
+  "tasks": []
 }
