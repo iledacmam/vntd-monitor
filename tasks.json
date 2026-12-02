@@ -9,6 +9,14 @@
       "created_at": "02.12 18:19"
     },
     {
+      "type": "oferta",
+      "profile": "Konto 10 (antoninamarkowska@outlook.com)",
+      "buyer": "elena_varvarova",
+      "item": "Top na ramiączkach koronka",
+      "price": "zł79.02 zamiast zł130.00",
+      "created_at": "02.12 20:18"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 17 (dominikadudek2007@wp.pl)",
       "buyer": "mariez0821",
