@@ -1,12 +1,20 @@
 {
   "tasks": [
     {
+      "type": "oferta",
+      "profile": "Konto 02 (kfrmbe@gmail.com)",
+      "buyer": "chippie2026",
+      "item": "Torebka Ferragamo Hug czarna",
+      "price": "987.40 zł zamiast 1,250.00 zł",
+      "created_at": "02.12 18:19"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 17 (dominikadudek2007@wp.pl)",
       "buyer": "mariez0821",
       "item": "Torebka Loro Piana L32",
       "price": "",
-      "created_at": "02.12 02:56"
+      "created_at": "02.12 18:19"
     },
     {
       "type": "oferta",
