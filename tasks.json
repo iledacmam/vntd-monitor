@@ -1,6 +1,14 @@
 {
   "tasks": [
     {
+      "type": "wiadomosc",
+      "profile": "Konto 17 (dominikadudek2007@wp.pl)",
+      "buyer": "mariez0821",
+      "item": "Torebka Loro Piana L32",
+      "price": "",
+      "created_at": "02.12 02:56"
+    },
+    {
       "type": "oferta",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "vintagecandystore",
