@@ -10,6 +10,14 @@
     },
     {
       "type": "oferta",
+      "profile": "Konto 02 (kfrmbe@gmail.com)",
+      "buyer": "timaantonsson",
+      "item": "Torebka Ferragamo Hug czarna",
+      "price": "878.95 zł zamiast 1,250.00 zł",
+      "created_at": "04.12 00:11"
+    },
+    {
+      "type": "oferta",
       "profile": "Konto 10 (antoninamarkowska@outlook.com)",
       "buyer": "elena_varvarova",
       "item": "Top na ramiączkach koronka",
