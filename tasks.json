@@ -18,6 +18,14 @@
     },
     {
       "type": "oferta",
+      "profile": "Konto 07 (ideallinn@outlook.com)",
+      "buyer": "signe63638382",
+      "item": "Torba Lemaire Croissant",
+      "price": "891.00 zł zamiast 990.00 zł",
+      "created_at": "06.12 05:46"
+    },
+    {
+      "type": "oferta",
       "profile": "Konto 10 (antoninamarkowska@outlook.com)",
       "buyer": "elena_varvarova",
       "item": "Top na ramiączkach koronka",
