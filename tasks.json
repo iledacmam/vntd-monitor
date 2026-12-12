@@ -25,6 +25,14 @@
       "created_at": "12.12 20:44"
     },
     {
+      "type": "oferta",
+      "profile": "Konto 10 (antoninamarkowska@outlook.com)",
+      "buyer": "labiszynska",
+      "item": "Top na ramiączkach koronka",
+      "price": "80,00 zł zamiast 130,00 zł",
+      "created_at": "12.12 21:47"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 17 (dominikadudek2007@wp.pl)",
       "buyer": "mariez0821",
