@@ -17,12 +17,28 @@
       "created_at": "04.12 00:11"
     },
     {
+      "type": "oferta",
+      "profile": "Konto 02 (kfrmbe@gmail.com)",
+      "buyer": "margretchen1981",
+      "item": "Torebka Ferragamo Hug czarna",
+      "price": "1,121.45 zł zamiast 1,250.00 zł",
+      "created_at": "15.12 12:16"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 05 (malgorzatamajdan@outlook.com)",
       "buyer": "wenwen_wen",
       "item": "Lemaire croissant bag",
       "price": "",
       "created_at": "12.12 20:44"
+    },
+    {
+      "type": "oferta",
+      "profile": "Konto 08 (zofiaskalka@outlook.com)",
+      "buyer": "popopopov",
+      "item": "Toteme Belted bucket Bag brązowy zamsz",
+      "price": "899.65 zł zamiast 1,290.00 zł",
+      "created_at": "15.12 12:16"
     },
     {
       "type": "oferta",
@@ -41,12 +57,36 @@
       "created_at": "13.12 16:58"
     },
     {
+      "type": "oferta",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "anneliesvanstrom",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "899.65 zł zamiast 1,250.00 zł",
+      "created_at": "15.12 12:16"
+    },
+    {
+      "type": "oferta",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "popopopov",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "977.88 zł zamiast 1,250.00 zł",
+      "created_at": "15.12 12:16"
+    },
+    {
+      "type": "oferta",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "recycling_world",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "829.23 zł zamiast 1,250.00 zł",
+      "created_at": "15.12 12:16"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 17 (dominikadudek2007@wp.pl)",
       "buyer": "mariez0821",
       "item": "Torebka Loro Piana L32",
       "price": "",
-      "created_at": "14.12 13:09"
+      "created_at": "15.12 12:16"
     },
     {
       "type": "oferta",
