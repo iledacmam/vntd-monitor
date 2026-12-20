@@ -14,11 +14,11 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-socket.setdefaulttimeout(20)
+socket.setdefaulttimeout(15)
 WARSAW_TZ = ZoneInfo("Europe/Warsaw")
 TASKS_FILE = "tasks.json"
 
-# 1. Marki i słowa kluczowe przedmiotów rozgrzewkowych (ignorowane w alertach i zadaniach)
+# 1. Marki rozgrzewkowe (ignorowane w alertach i zadaniach)
 IGNORED_ITEMS = [
     "zara",
     "massimo dutti",
@@ -32,24 +32,45 @@ IGNORED_ITEMS = [
     "arket",
 ]
 
-# 2. Zbędne powiadomienia systemowe i marketingowe Vinted
-IGNORED_SUBJECTS = [
-    "pobierz nasz regulamin",
-    "nasz regulamin zawsze pod ręką",
+# 2. Śmieci Vinted do wycięcia (sprawdzane w temacie ORAZ w treści, PL + EN)
+NOISE_PATTERNS = (
+    "was favourited",
+    "was favorited",
+    "favourited your",
+    "favorited your",
+    "added to favourites",
+    "added to favorites",
+    "do swoich ulubionych",
+    "do ulubionych",
+    "dodano do ulubionych",
+    "polubił(a) twój przedmiot",
     "dodał(a) nowy przedmiot",
     "dodała nowy przedmiot",
     "dodał nowy przedmiot",
-    "dodana do ulubionych",
-    "dodany do ulubionych",
-    "polubił(a) twój przedmiot",
-    "dostępna z rabatem",
+    "wystawił(a) nowy przedmiot",
+    "wystawiła nowy przedmiot",
+    "wystawił nowy przedmiot",
+    "uploaded a new item",
+    "listed a new item",
+    "just listed",
+    "nowe przedmioty od",
+    "new items from",
     "obniżył(a) cenę",
-    "numer telefonu, który dodałeś",
-    "numer telefonu, który dodałaś",
-    "nowy komentarz w twoim profilu",
+    "obniżył cenę",
+    "obniżyła cenę",
+    "dropped the price",
+    "price drop",
+    "dostępna z rabatem",
+    "jest teraz tańsz",
+    "is now cheaper",
+    "regulamin",
+    "terms & conditions",
     "zaproś znajomych",
     "poleć vinted",
-]
+    "invite your friends",
+    "nowy komentarz w twoim profilu",
+    "numer telefonu, który dodał",
+)
 
 IMAP_SERVERS = {
     "wp.pl": "imap.wp.pl",
@@ -178,7 +199,6 @@ def apply_events_and_save(events):
                     continue
                 raise
 
-    # Fallback lokalny (gdyby uruchamiano poza GitHub Actions)
     tasks = []
     if os.path.exists(TASKS_FILE):
         with open(TASKS_FILE, "r", encoding="utf-8") as f:
@@ -264,7 +284,11 @@ def extract_body(msg):
     else:
         return ""
 
-    cleaned = re.split(r"Ten e-mail został wysłany przez Vinted", cleaned, flags=re.IGNORECASE)[0].strip()
+    cleaned = re.split(
+        r"(?:Ten e-mail został wysłany przez Vinted|This email was sent by Vinted)",
+        cleaned,
+        flags=re.IGNORECASE,
+    )[0].strip()
     return cleaned
 
 
@@ -317,36 +341,94 @@ def is_warmup_item(item_title, fallback_subject=""):
     return any(re.search(rf"\b{re.escape(brand)}\b", target) for brand in IGNORED_ITEMS)
 
 
-def extract_sale_details(body):
-    curr = r"(?:zł|PLN|EUR|€)"
+def classify_vinted_email(lower_subject, lower_body):
+    # 1. Etykieta wysyłkowa (zamyka zadanie pakowania w tle)
+    if any(p in lower_subject or p in lower_body for p in (
+        "etykieta wysyłkowa",
+        "twoja etykieta wysyłkowa jest załączona",
+        "shipping label",
+        "your shipping label is attached",
+    )):
+        return "label"
+
+    # 2. SPRZEDAŻ
+    if (
+        "twój przedmiot został sprzedany" in lower_subject
+        or "przedmiot został sprzedany" in lower_subject
+        or "your item has been sold" in lower_subject
+        or "you sold" in lower_subject
+        or ("kupił(a)" in lower_body and "chce kupić" not in lower_body)
+        or "has bought your" in lower_body
+        or "bought your item" in lower_body
+    ):
+        return "sale"
+
+    # 3. OFERTA CENOWA
+    if (
+        "nowa oferta" in lower_subject
+        or "propozycja ceny" in lower_subject
+        or "new offer" in lower_subject
+        or "chce kupić od ciebie" in lower_body
+        or "w niższej cenie" in lower_body
+        or "wants to buy" in lower_body
+        or "made an offer" in lower_body
+    ):
+        return "offer"
+
+    # 4. WIADOMOŚĆ OD KUPUJĄCEGO
+    if (
+        "nowa wiadomość" in lower_subject
+        or "new message" in lower_subject
+        or "przesyła ci wiadomość" in lower_body
+        or "wysłał(a) ci wiadomość" in lower_body
+        or "sent you a message" in lower_body
+        or "messaged you" in lower_body
+    ):
+        return "message"
+
+    # 5. Wycinamy znane śmieci (sprawdzamy temat I początek treści)
+    combined_check = f"{lower_subject}\n{lower_body[:600]}"
+    if any(p in combined_check for p in NOISE_PATTERNS):
+        return None
+
+    # 6. Bezpiecznik: każdy inny mail (spory, blokady, opinie, KYC) wpada na TG bez dodawania do /zadania
+    return "other"
+
+
+def extract_sale_details(subject, body):
+    curr = r"(?:zł|PLN|EUR|€|SEK|DKK)"
     amt = rf"(?:{curr}\s*\d[\d\s,.]*|\d[\d\s,.]*\s*{curr})"
     m = re.search(
-        rf"([a-zA-Z0-9._-]+)\s+kupił\(a\)\s+(.+?)\s+({amt})",
+        rf"([a-zA-Z0-9._-]+)\s+(?:kupił\(a\)|bought|purchased)\s+(.+?)\s+({amt})",
         body,
         flags=re.IGNORECASE,
     )
     if m:
         return m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
-    return None, "", ""
+    return None, subject, ""
 
 
 def extract_offer_details(subject, body):
-    buyer_m = re.search(r"([a-zA-Z0-9._-]+)\s+chce kupić od Ciebie", body)
+    buyer_m = re.search(r"([a-zA-Z0-9._-]+)\s+(?:chce kupić od Ciebie|wants to buy|made an offer)", body)
     buyer = buyer_m.group(1).strip() if buyer_m else None
 
     item = ""
-    sub_m = re.search(r"ogłoszenia:\s*(.+)$", subject, flags=re.IGNORECASE)
+    sub_m = re.search(r"(?:ogłoszenia:|offer (?:on|for))\s*(.+)$", subject, flags=re.IGNORECASE)
     if sub_m:
         item = sub_m.group(1).strip()
     else:
-        body_m = re.search(r"chce kupić od Ciebie\s+(.+?)\s+w niższej cenie", body, flags=re.IGNORECASE)
+        body_m = re.search(
+            r"(?:chce kupić od Ciebie|wants to buy)\s+(.+?)\s+(?:w niższej cenie|for a lower price)",
+            body,
+            flags=re.IGNORECASE,
+        )
         if body_m:
             item = body_m.group(1).strip()
 
-    curr = r"(?:zł|PLN|EUR|€)"
+    curr = r"(?:zł|PLN|EUR|€|SEK|DKK)"
     amt = rf"(?:{curr}\s*\d[\d\s,.]*|\d[\d\s,.]*\s*{curr})"
     price_m = re.search(
-        rf"Nowa oferta:\s*({amt}(?:\s*zamiast\s*{amt})?)",
+        rf"(?:Nowa oferta|New offer):\s*({amt}(?:\s*(?:zamiast|instead of)\s*{amt})?)",
         body,
         flags=re.IGNORECASE,
     )
@@ -355,15 +437,22 @@ def extract_offer_details(subject, body):
 
 
 def extract_message_details(subject, body):
-    buyer_m = re.search(r"([a-zA-Z0-9._-]+)\s+przesyła Ci wiadomość", body)
+    buyer_m = re.search(
+        r"([a-zA-Z0-9._-]+)\s+(?:przesyła Ci wiadomość|wysłał\(a\) Ci wiadomość|sent you a message|messaged you)",
+        body,
+    )
     buyer = buyer_m.group(1).strip() if buyer_m else None
 
     item = ""
-    sub_m = re.search(r"ogłoszenia:\s*(.+)$", subject, flags=re.IGNORECASE)
+    sub_m = re.search(r"(?:ogłoszenia:|about|regarding)\s*:?\s*(.+)$", subject, flags=re.IGNORECASE)
     if sub_m:
         item = sub_m.group(1).strip()
     else:
-        body_m = re.search(r"na temat ogłoszenia:\s*(.+?)\.", body, flags=re.IGNORECASE)
+        body_m = re.search(
+            r"(?:na temat ogłoszenia:|sent you a message about)\s*(.+?)\.",
+            body,
+            flags=re.IGNORECASE,
+        )
         if body_m:
             item = body_m.group(1).strip()
     return buyer, item
@@ -371,13 +460,13 @@ def extract_message_details(subject, body):
 
 def extract_label_item(subject, body):
     body_m = re.search(
-        r"Przedmiot:\s*(.+?)\s*(?:Rozmiar przesyłki|Numer śledzenia|Wysłać do|Numer transakcji|$)",
+        r"(?:Przedmiot|Item):\s*(.+?)\s*(?:Rozmiar przesyłki|Numer śledzenia|Wysłać do|Numer transakcji|Parcel size|Tracking|$)",
         body,
         flags=re.IGNORECASE,
     )
     if body_m:
         return body_m.group(1).strip()
-    sub_m = re.search(r"^(.+?)\s+etykieta wysyłkowa", subject, flags=re.IGNORECASE)
+    sub_m = re.search(r"^(.+?)\s+(?:etykieta wysyłkowa|shipping label)", subject, flags=re.IGNORECASE)
     if sub_m:
         return sub_m.group(1).strip()
     return ""
@@ -487,8 +576,9 @@ def scan_mailbox(host, login_email, password, redirected_map=None, single_profil
 
                 lower_subject = subject.lower()
                 lower_body = body.lower()
+                msg_kind = classify_vinted_email(lower_subject, lower_body)
 
-                if any(phrase in lower_subject for phrase in IGNORED_SUBJECTS):
+                if not msg_kind:
                     continue
 
                 if single_profile:
@@ -512,33 +602,36 @@ def scan_mailbox(host, login_email, password, redirected_map=None, single_profil
 
                     profile_label = f"{matched_name} ({matched_addr})" if matched_name else "Nieznany profil (inbox.lv)"
 
-                if "etykieta wysyłkowa" in lower_subject or "twoja etykieta wysyłkowa jest załączona" in lower_body:
+                if msg_kind == "label":
                     item_title = extract_label_item(subject, body)
                     if not is_warmup_item(item_title, subject):
                         events.append(("complete_packing", profile_label, item_title))
                     continue
 
-                if "twój przedmiot został sprzedany" in lower_subject or ("kupił(a)" in lower_body and "chce kupić" not in lower_body):
-                    buyer, item_title, price = extract_sale_details(body)
+                buyer = None
+                if msg_kind == "sale":
+                    buyer, item_title, price = extract_sale_details(subject, body)
                     if is_warmup_item(item_title, subject):
                         continue
                     events.append(("upsert", "pakowanie", profile_label, buyer, item_title, price))
                     header = "<b>SPRZEDANE ! 💶</b>"
 
-                elif "nowa oferta" in lower_subject or "chce kupić od ciebie" in lower_body or "w niższej cenie" in lower_body:
+                elif msg_kind == "offer":
                     buyer, item_title, price = extract_offer_details(subject, body)
                     if is_warmup_item(item_title, subject):
                         continue
                     events.append(("upsert", "oferta", profile_label, buyer, item_title, price))
                     header = "<b>PROPOZYCJA CENY 🏷️</b>"
 
-                else:
+                elif msg_kind == "message":
                     buyer, item_title = extract_message_details(subject, body)
                     if is_warmup_item(item_title, subject):
                         continue
-                    if "nowa wiadomość" in lower_subject or "przesyła ci wiadomość" in lower_body:
-                        events.append(("upsert", "wiadomosc", profile_label, buyer, item_title, ""))
+                    events.append(("upsert", "wiadomosc", profile_label, buyer, item_title, ""))
                     header = "🛍️ <b>Nowa wiadomość Vinted!</b>"
+
+                else:
+                    header = "📩 <b>Inny mail Vinted (sprawdź)</b>"
 
                 snippet = body[:350] + ("..." if len(body) > 350 else "")
                 found_messages.append({
@@ -562,6 +655,7 @@ def main():
     chat_id = (os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("CHAT_ID") or "").strip()
     accounts_raw = os.environ.get("ACCOUNTS_JSON", "").strip()
     event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    client_command = os.environ.get("CLIENT_COMMAND", "").strip().lower()
 
     if not token or not chat_id:
         raise RuntimeError("Brakuje sekretu TELEGRAM_TOKEN lub TELEGRAM_CHAT_ID.")
@@ -632,7 +726,12 @@ def main():
         )
         send_telegram(token, chat_id, alert)
 
-    if event_name in ("workflow_dispatch", "repository_dispatch") or all_new_messages or login_errors:
+    is_manual_scan = (
+        event_name == "workflow_dispatch"
+        or (event_name == "repository_dispatch" and client_command != "/cron")
+    )
+
+    if is_manual_scan or login_errors:
         total_active = active_redirected + active_direct
         summary_lines = [
             "✅ <b>Skanowanie zakończone!</b>",
