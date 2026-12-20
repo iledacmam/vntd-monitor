@@ -1,8 +1,6 @@
 name: Vinted Mail Monitor
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [tg_command, telegram_scan]
