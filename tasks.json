@@ -2,6 +2,14 @@
   "tasks": [
     {
       "type": "oferta",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "anneliesvanstrom",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "1,054.00 zł zamiast 1,250.00 zł",
+      "created_at": "24.12 16:10"
+    },
+    {
+      "type": "oferta",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "littleraccon",
       "item": "Torba Alaia le teckel",
