@@ -10,6 +10,14 @@
     },
     {
       "type": "oferta",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "elms871",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "778.53 zł zamiast 1,250.00 zł",
+      "created_at": "26.12 07:00"
+    },
+    {
+      "type": "oferta",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "littleraccon",
       "item": "Torba Alaia le teckel",
@@ -23,6 +31,14 @@
       "item": "Torba Alaia le teckel",
       "price": "701.56 zł zamiast 900.00 zł",
       "created_at": "25.12 19:50"
+    },
+    {
+      "type": "oferta",
+      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
+      "buyer": "sushiiiixo",
+      "item": "Torba Alaia le teckel",
+      "price": "541.89 zł zamiast 900.00 zł",
+      "created_at": "26.12 07:00"
     },
     {
       "type": "wiadomosc",
