@@ -1,12 +1,28 @@
 {
   "tasks": [
     {
+      "type": "oferta",
+      "profile": "Konto 10 (antoninamarkowska@outlook.com)",
+      "buyer": "monika86waw",
+      "item": "Top na ramiączkach koronka",
+      "price": "80,00 zł zamiast 130,00 zł",
+      "created_at": "27.12 07:00"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
       "buyer": "sophianilss",
       "item": "Torebka Toteme Belted Bucket Bag",
       "price": "",
       "created_at": "26.12 20:10"
+    },
+    {
+      "type": "oferta",
+      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
+      "buyer": "kajak.xcc",
+      "item": "Torba Alaia le teckel",
+      "price": "700,00 zł zamiast 900,00 zł",
+      "created_at": "27.12 07:00"
     }
   ]
 }
