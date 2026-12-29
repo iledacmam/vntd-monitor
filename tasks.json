@@ -1,6 +1,14 @@
 {
   "tasks": [
     {
+      "type": "oferta",
+      "profile": "Konto 08 (zofiaskalka@outlook.com)",
+      "buyer": "chicfsh",
+      "item": "Toteme Belted bucket Bag brązowy zamsz",
+      "price": "1,095.42 zł zamiast 1,290.00 zł",
+      "created_at": "29.12 18:50"
+    },
+    {
       "type": "wiadomosc",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "marielouise.lantz",
