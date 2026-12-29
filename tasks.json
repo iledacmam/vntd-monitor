@@ -1,6 +1,14 @@
 {
   "tasks": [
     {
+      "type": "wiadomosc",
+      "profile": "Konto 02 (kfrmbe@gmail.com)",
+      "buyer": "tamiriss1",
+      "item": "Torebka Ferragamo Hug czarna",
+      "price": "",
+      "created_at": "29.12 07:00"
+    },
+    {
       "type": "oferta",
       "profile": "Konto 10 (antoninamarkowska@outlook.com)",
       "buyer": "monika86waw",
@@ -23,6 +31,14 @@
       "item": "Torebka Toteme Belted Bucket Bag",
       "price": "",
       "created_at": "26.12 20:10"
+    },
+    {
+      "type": "wiadomosc",
+      "profile": "Konto 14 (olgakonwaliowa@gmail.com)",
+      "buyer": "laural1395",
+      "item": "Torebka Toteme Belted Bucket Bag",
+      "price": "",
+      "created_at": "29.12 07:00"
     },
     {
       "type": "oferta",
