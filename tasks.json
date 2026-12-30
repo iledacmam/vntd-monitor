@@ -9,6 +9,14 @@
       "created_at": "29.12 18:50"
     },
     {
+      "type": "wiadomosc",
+      "profile": "Konto 08 (zofiaskalka@outlook.com)",
+      "buyer": "chicfsh",
+      "item": "Toteme Belted bucket Bag brązowy zamsz",
+      "price": "",
+      "created_at": "30.12 07:00"
+    },
+    {
       "type": "oferta",
       "profile": "Konto 10 (antoninamarkowska@outlook.com)",
       "buyer": "cristinananana1999",
@@ -18,11 +26,27 @@
     },
     {
       "type": "wiadomosc",
+      "profile": "Konto 17 (dominikadudek2007@wp.pl)",
+      "buyer": "mariez0821",
+      "item": "Torebka Loro Piana L32",
+      "price": "",
+      "created_at": "30.12 07:00"
+    },
+    {
+      "type": "wiadomosc",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "marielouise.lantz",
       "item": "Torba Alaia le teckel",
       "price": "",
       "created_at": "29.12 18:10"
+    },
+    {
+      "type": "wiadomosc",
+      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
+      "buyer": "kajak.xcc",
+      "item": "Torba Alaia le teckel",
+      "price": "",
+      "created_at": "30.12 07:00"
     }
   ]
 }
