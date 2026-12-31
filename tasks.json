@@ -31,6 +31,14 @@
       "item": "Torba Alaia le teckel",
       "price": "810.02 zł zamiast 900.00 zł",
       "created_at": "31.12 12:40"
+    },
+    {
+      "type": "wiadomosc",
+      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
+      "buyer": "marvaalerija",
+      "item": "Torba Alaia le teckel",
+      "price": "",
+      "created_at": "31.12 15:50"
     }
   ]
 }
