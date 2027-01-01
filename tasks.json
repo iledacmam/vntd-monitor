@@ -25,36 +25,20 @@
       "created_at": "31.12 16:50"
     },
     {
-      "type": "oferta",
-      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
-      "buyer": "kristijoo",
-      "item": "Torba Alaia le teckel",
-      "price": "569,30 zł zamiast 900,00 zł",
-      "created_at": "30.12 22:40"
-    },
-    {
-      "type": "oferta",
+      "type": "pakowanie",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
       "buyer": "pirris77",
       "item": "Torba Alaia le teckel",
-      "price": "810.02 zł zamiast 900.00 zł",
-      "created_at": "31.12 12:40"
-    },
-    {
-      "type": "oferta",
-      "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
-      "buyer": "naoemma",
-      "item": "Torba Alaia le teckel",
-      "price": "656.10 zł zamiast 900.00 zł",
-      "created_at": "31.12 22:20"
+      "price": "900,00 zł",
+      "created_at": "01.01 16:00"
     },
     {
       "type": "wiadomosc",
       "profile": "Konto 19 (patrycjawalczak20022@wp.pl)",
-      "buyer": "marvaalerija",
+      "buyer": "kajak.xcc",
       "item": "Torba Alaia le teckel",
       "price": "",
-      "created_at": "31.12 15:50"
+      "created_at": "01.01 16:00"
     }
   ]
 }
